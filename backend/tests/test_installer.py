@@ -180,7 +180,8 @@ class TestInstallerService:
         assert len(results.successful_targets) == 3
 
     @pytest.mark.asyncio
-    async def test_install_qwen_zcode_requires_valid_slug(self, installer):
+    async def test_install_qwen_zcode_invalid_slug_fails(self, installer):
+        """Test that Qwen/ZCode installation fails with invalid slug."""
         targets = [InstallTarget.QWEN, InstallTarget.ZCODE]
         results = await installer.install(
             agent_content="Content",
@@ -188,10 +189,11 @@ class TestInstallerService:
             agent_slug="Bad Slug!",
             targets=targets,
         )
-        assert all(r.success for r in results.results)
+        # Invalid slug should cause failure for Qwen/ZCode
+        assert all(r.success is False for r in results.results)
         for r in results.results:
-            assert r.path is not None
-            assert Path(r.path).exists()
+            assert r.error is not None
+            assert "Invalid slug" in r.error
 
 
 class TestInstallEndpoints:
