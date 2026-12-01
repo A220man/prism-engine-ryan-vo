@@ -117,6 +117,16 @@ class AgentInstaller:
         try:
             target_path = self.get_target_path(target, identifier)
 
+            # Validate slug for Qwen/ZCode targets - they require valid slugs
+            if target in (InstallTarget.QWEN, InstallTarget.ZCODE):
+                if not self.validate_slug(agent_slug):
+                    return InstallResult(
+                        target=target,
+                        success=False,
+                        path=str(target_path),
+                        error=f"Invalid slug for {target}: slug must contain only lowercase letters, numbers, underscores, and hyphens",
+                    )
+
             if target_path.exists() and not overwrite:
                 return InstallResult(
                     target=target,
@@ -190,4 +200,3 @@ class AgentInstaller:
 def get_installer(base_dir: Optional[Path] = None) -> AgentInstaller:
     """Get installer instance."""
     return AgentInstaller(base_dir)
-
