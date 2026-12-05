@@ -9,6 +9,7 @@ vi.mock('../api/client', () => {
 })
 
 import { AgentList } from './AgentList'
+import { buildAgentListParams, clampPage, totalPages } from '../api/agentQuery'
 
 const PAGE_SIZE = 10
 
@@ -17,7 +18,7 @@ describe('AgentList component - unit', () => {
     vi.clearAllMocks()
   })
 
-  it('component can be imported', () => {
+  it('can be imported', () => {
     expect(AgentList).toBeDefined()
   })
 
@@ -38,13 +39,15 @@ describe('AgentList component - unit', () => {
     expect(clampPage(100, 25, 10)).toBe(3)
 
     // Test buildAgentListParams from agentQuery
-    const params1 = buildAgentListParams({ page: 1, page_size: 10, search: 'test', tag: '' })
+    // Output uses snake_case page_size, search is included when non-empty, omitted when empty/falsy
+    // tag is included when non-empty, omitted when empty/falsy
+    const params1 = buildAgentListParams({ page: 1, pageSize: 10, search: 'test', tag: '' })
     expect(params1).toEqual({ page: 1, page_size: 10, search: 'test' })
 
-    const params2 = buildAgentListParams({ page: 2, page_size: 5, search: '', tag: 'python' })
+    const params2 = buildAgentListParams({ page: 2, pageSize: 5, search: '', tag: 'python' })
     expect(params2).toEqual({ page: 2, page_size: 5, tag: 'python' })
 
-    const params3 = buildAgentListParams({ page: 1, page_size: 10 })
+    const params3 = buildAgentListParams({ page: 1, pageSize: 10, search: '', tag: '' })
     expect(params3).toEqual({ page: 1, page_size: 10 })
   })
 })
