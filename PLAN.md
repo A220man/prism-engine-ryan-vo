@@ -53,7 +53,7 @@ Tests: `backend/tests/test_installer.py`
 
 ### frontend-dashboard — React dashboard for agent browsing and installation
 
-Status: planned
+Status: in_progress
 
 Acceptance:
 - Agent list with search/filter/pagination

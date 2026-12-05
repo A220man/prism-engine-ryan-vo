@@ -74,7 +74,7 @@
     {
       "id": "frontend-dashboard",
       "title": "React dashboard for agent browsing and installation",
-      "status": "planned",
+      "status": "in_progress",
       "acceptance": [
         "Agent list with search/filter/pagination",
         "Agent detail view with install button",
