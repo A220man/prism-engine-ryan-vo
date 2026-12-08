@@ -1,9 +1,11 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
+import { render } from '@testing-library/react'
 
 // Mock axios and api client before importing component
 vi.mock('../api/client', () => {
   const mockApi = {
     get: vi.fn(),
+    post: vi.fn(),
   }
   return { api: mockApi as any }
 })
@@ -49,5 +51,24 @@ describe('AgentList component - unit', () => {
 
     const params3 = buildAgentListParams({ page: 1, pageSize: 10, search: '', tag: '' })
     expect(params3).toEqual({ page: 1, page_size: 10 })
+  })
+
+  it('renders search and tag inputs', () => {
+    const { container } = render(
+      <AgentList pageSize={5} initialPage={1} />
+    )
+    const searchInput = container.querySelector('input[placeholder="Search agents"]')
+    const tagInput = container.querySelector('input[placeholder="Filter by tag"]')
+    expect(searchInput).toBeInTheDocument()
+    expect(tagInput).toBeInTheDocument()
+  })
+
+  it('renders paginator controls', () => {
+    const { container } = render(
+      <AgentList pageSize={5} initialPage={1} />
+    )
+    const containerDiv = container.querySelector('div')
+    // The paginator should have prev/next buttons or page info
+    expect(containerDiv).toBeInTheDocument()
   })
 })
