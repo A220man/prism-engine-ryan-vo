@@ -57,7 +57,7 @@ describe('AgentList component - unit', () => {
     const { container } = render(
       <AgentList pageSize={5} initialPage={1} />
     )
-    const searchInput = container.querySelector('input[placeholder="Search agents"]')
+    const searchInput = container.querySelector('input[placeholder="Search by name, description..."]')
     const tagInput = container.querySelector('input[placeholder="Filter by tag"]')
     expect(searchInput).toBeInTheDocument()
     expect(tagInput).toBeInTheDocument()
@@ -67,8 +67,8 @@ describe('AgentList component - unit', () => {
     const { container } = render(
       <AgentList pageSize={5} initialPage={1} />
     )
-    const containerDiv = container.querySelector('div')
     // The paginator should have prev/next buttons or page info
+    const containerDiv = container.querySelector('div')
     expect(containerDiv).toBeInTheDocument()
   })
 })
