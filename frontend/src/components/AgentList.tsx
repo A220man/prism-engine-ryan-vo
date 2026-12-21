@@ -59,7 +59,7 @@ export function AgentList({ pageSize = 10, initialPage = 1 }: AgentListProps) {
         tag,
       })
       const response = await api.get<AgentListResponse>('/api/v1/agents', { params })
-      const data = response.data
+      const data = response?.data ?? { items: [], total: 0 }
       setAgents(data.items)
       setTotal(data.total)
       // Keep the visible page within range when filters shrink the result set.
