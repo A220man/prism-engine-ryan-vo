@@ -94,15 +94,6 @@ export function AgentList({ pageSize = 10, initialPage = 1 }: AgentListProps) {
     setPage(1)
   }
 
-  if (loading) {
-    return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '300px' }}>
-        <div className="spinner" role="status" aria-label="Loading agents..." />
-      </div>
-    )
-  }
-
-  return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
