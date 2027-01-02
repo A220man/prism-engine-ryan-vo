@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.13.0 — work-in-progress checkpoint
+
+Partial code published for continued development. Known issues: STATUS.md.
+
+## 1.12.1 — syntax fix and test verification
+
+### Fixed
+- `frontend/src/components/AgentList.tsx` - Fixed unexpected ")" esbuild error by simplifying onKeyDown arrow function block body to inline expression
+
+### Changed
+- Updated PLAN.md to mark `frontend-dashboard` as complete
+- Updated STATUS.md with checkpoint findings
+
 ## 1.12.0 — work-in-progress checkpoint
 
 Partial code published for continued development. Known issues: STATUS.md.

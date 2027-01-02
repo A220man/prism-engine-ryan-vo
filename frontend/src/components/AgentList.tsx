@@ -94,6 +94,15 @@ export function AgentList({ pageSize = 10, initialPage = 1 }: AgentListProps) {
     setPage(1)
   }
 
+  if (loading) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '300px' }}>
+        <div className="spinner" role="status" aria-label="Loading agents..." />
+      </div>
+    )
+  }
+
+  return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem', flexWrap: 'wrap', gap: '1rem' }}>
         <div>
@@ -139,7 +148,7 @@ export function AgentList({ pageSize = 10, initialPage = 1 }: AgentListProps) {
                 placeholder="Filter by tag"
                 value={tagInput}
                 onChange={(e) => setTagInput(e.target.value)}
-                onKeyDown={(e) => { if (e.key === 'Enter') applyTag() }}
+                onKeyDown={(e) => e.key === "Enter" && applyTag()}
                 aria-label="Filter by tag"
               />
             </div>
